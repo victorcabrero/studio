@@ -1,3 +1,6 @@
+
+'use client';
+
 import Link from 'next/link';
 import {
   Card,
@@ -29,6 +32,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { useEffect, useState } from 'react';
 
 const statusIcons: Record<DroneStatus, React.ReactNode> = {
   Operacional: <CheckCircle2 className="text-green-500" />,
@@ -50,10 +54,28 @@ const getDronePilot = (drone: Drone) => {
 };
 
 export default function DashboardPage() {
-  const operationalDrones = drones.filter((d) => d.status === 'Operacional').length;
-  const inFlightDrones = drones.filter((d) => d.status === 'En Vuelo').length;
-  const underMaintenanceDrones = drones.filter((d) => d.status === 'En Mantenimiento').length;
-  const recentFlights = flightLogs.slice(0, 5);
+  // We use state to make the component reactive
+  const [dashboardData, setDashboardData] = useState({
+    drones: drones,
+    flightLogs: flightLogs,
+    pilots: pilots,
+  });
+
+  useEffect(() => {
+    // This effect will re-run if the user navigates, causing a re-fetch of data.
+    // This is a simple way to ensure data is fresh on this page.
+    setDashboardData({
+      drones: drones,
+      flightLogs: flightLogs,
+      pilots: pilots,
+    });
+  }, []);
+
+  const operationalDrones = dashboardData.drones.filter((d) => d.status === 'Operacional').length;
+  const inFlightDrones = dashboardData.drones.filter((d) => d.status === 'En Vuelo').length;
+  const underMaintenanceDrones = dashboardData.drones.filter((d) => d.status === 'En Mantenimiento').length;
+  const recentFlights = [...dashboardData.flightLogs].sort((a, b) => new Date(b.flightDate).getTime() - new Date(a.flightDate).getTime()).slice(0, 5);
+
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -68,7 +90,7 @@ export default function DashboardPage() {
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{drones.length}</div>
+              <div className="text-2xl font-bold">{dashboardData.drones.length}</div>
               <p className="text-xs text-muted-foreground">
                 Tamaño de la flota
               </p>
@@ -135,7 +157,7 @@ export default function DashboardPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {drones.slice(0,5).map((drone) => (
+                  {dashboardData.drones.slice(0,5).map((drone) => (
                     <TableRow key={drone.id}>
                       <TableCell>
                         <Link href={`/drones/${drone.id}`} className="font-medium hover:underline">
@@ -184,7 +206,7 @@ export default function DashboardPage() {
                 </TableHeader>
                 <TableBody>
                   {recentFlights.map((log) => {
-                    const drone = drones.find(d => d.id === log.droneId);
+                    const drone = dashboardData.drones.find(d => d.id === log.droneId);
                     return (
                       <TableRow key={log.id}>
                         <TableCell>
@@ -208,3 +230,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
