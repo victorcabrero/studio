@@ -19,9 +19,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { drones, pilots } from '@/lib/data';
 import { Drone, DroneStatus } from '@/lib/types';
-import { CheckCircle2, Wrench, Plane, Ban, PlusCircle } from 'lucide-react';
+import { CheckCircle2, Wrench, Plane, Ban, PlusCircle, Pencil, MoreHorizontal } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 
 const statusIcons: Record<DroneStatus, React.ReactNode> = {
   Operacional: <CheckCircle2 className="text-green-500" />,
@@ -57,7 +58,7 @@ export default function DronesPage() {
               </CardDescription>
             </div>
             <Button asChild size="sm" className="ml-auto gap-1">
-              <Link href="#">
+              <Link href="/drones/new">
                 <PlusCircle className="h-4 w-4" />
                 Añadir Drone
               </Link>
@@ -73,6 +74,7 @@ export default function DronesPage() {
                   <TableHead>Ubicación</TableHead>
                   <TableHead>Piloto Actual</TableHead>
                   <TableHead>Último Mantenimiento</TableHead>
+                  <TableHead><span className="sr-only">Acciones</span></TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -99,6 +101,22 @@ export default function DronesPage() {
                     <TableCell>{getDronePilot(drone)}</TableCell>
                     <TableCell>
                       {format(new Date(drone.lastMaintenanceDate), 'd MMM, yyyy', { locale: es })}
+                    </TableCell>
+                    <TableCell>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Alternar menú</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem asChild>
+                             <Link href={`/drones/${drone.id}/edit`}>Editar</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem>Eliminar</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </TableCell>
                   </TableRow>
                 ))}
