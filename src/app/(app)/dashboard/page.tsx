@@ -28,88 +28,89 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatDistanceToNow } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 const statusIcons: Record<DroneStatus, React.ReactNode> = {
-  Operational: <CheckCircle2 className="text-green-500" />,
-  'Under Maintenance': <Wrench className="text-amber-500" />,
-  'In Flight': <Plane className="text-blue-500 animate-pulse" />,
-  Inactive: <Ban className="text-slate-500" />,
+  Operacional: <CheckCircle2 className="text-green-500" />,
+  'En Mantenimiento': <Wrench className="text-amber-500" />,
+  'En Vuelo': <Plane className="text-blue-500 animate-pulse" />,
+  Inactivo: <Ban className="text-slate-500" />,
 };
 
 const statusColors: Record<DroneStatus, string> = {
-  Operational: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-  'Under Maintenance': 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
-  'In Flight': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-  Inactive: 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200',
+  Operacional: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+  'En Mantenimiento': 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
+  'En Vuelo': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
+  Inactivo: 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200',
 };
 
 const getDronePilot = (drone: Drone) => {
   if (!drone.pilotId) return 'N/A';
-  return pilots.find((p) => p.id === drone.pilotId)?.name || 'Unknown';
+  return pilots.find((p) => p.id === drone.pilotId)?.name || 'Desconocido';
 };
 
 export default function DashboardPage() {
-  const operationalDrones = drones.filter((d) => d.status === 'Operational').length;
-  const inFlightDrones = drones.filter((d) => d.status === 'In Flight').length;
-  const underMaintenanceDrones = drones.filter((d) => d.status === 'Under Maintenance').length;
+  const operationalDrones = drones.filter((d) => d.status === 'Operacional').length;
+  const inFlightDrones = drones.filter((d) => d.status === 'En Vuelo').length;
+  const underMaintenanceDrones = drones.filter((d) => d.status === 'En Mantenimiento').length;
   const recentFlights = flightLogs.slice(0, 5);
 
   return (
     <div className="flex min-h-screen w-full flex-col">
-      <Header title="Dashboard" />
+      <Header title="Panel" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
         <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Total Drones
+                Drones Totales
               </CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{drones.length}</div>
               <p className="text-xs text-muted-foreground">
-                Fleet size
+                Tamaño de la flota
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Operational
+                Operacional
               </CardTitle>
               <CheckCircle2 className="h-4 w-4 text-green-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{operationalDrones}</div>
               <p className="text-xs text-muted-foreground">
-                Ready for deployment
+                Listos para despliegue
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">In Flight</CardTitle>
+              <CardTitle className="text-sm font-medium">En Vuelo</CardTitle>
               <Plane className="h-4 w-4 text-blue-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{inFlightDrones}</div>
               <p className="text-xs text-muted-foreground">
-                Currently active missions
+                Misiones activas actualmente
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Under Maintenance
+                En Mantenimiento
               </CardTitle>
               <Wrench className="h-4 w-4 text-amber-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{underMaintenanceDrones}</div>
                <p className="text-xs text-muted-foreground">
-                Currently in service
+                Actualmente en servicio
               </p>
             </CardContent>
           </Card>
@@ -118,19 +119,19 @@ export default function DashboardPage() {
         <div className="grid gap-4 md:gap-8 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle>Fleet Status</CardTitle>
+              <CardTitle>Estado de la Flota</CardTitle>
               <CardDescription>
-                An overview of all drones in your fleet.
+                Un resumen de todos los drones en tu flota.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Model</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Location</TableHead>
-                    <TableHead>Pilot</TableHead>
+                    <TableHead>Modelo</TableHead>
+                    <TableHead>Estado</TableHead>
+                    <TableHead>Ubicación</TableHead>
+                    <TableHead>Piloto</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -160,14 +161,14 @@ export default function DashboardPage() {
           <Card>
             <CardHeader className="flex flex-row items-center">
               <div className="grid gap-2">
-                <CardTitle>Recent Flights</CardTitle>
+                <CardTitle>Vuelos Recientes</CardTitle>
                 <CardDescription>
-                  Latest flight operations logged.
+                  Últimas operaciones de vuelo registradas.
                 </CardDescription>
               </div>
               <Button asChild size="sm" className="ml-auto gap-1">
                 <Link href="/flights">
-                  View All
+                  Ver Todos
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </Button>
@@ -177,8 +178,8 @@ export default function DashboardPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Drone</TableHead>
-                    <TableHead>Location</TableHead>
-                    <TableHead>Time</TableHead>
+                    <TableHead>Ubicación</TableHead>
+                    <TableHead>Hora</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -188,12 +189,12 @@ export default function DashboardPage() {
                       <TableRow key={log.id}>
                         <TableCell>
                          <Link href={`/drones/${drone?.id}`} className="font-medium hover:underline">
-                            {drone?.model || 'Unknown Drone'}
+                            {drone?.model || 'Drone Desconocido'}
                           </Link>
                         </TableCell>
                         <TableCell>{log.location}</TableCell>
                         <TableCell>
-                          {formatDistanceToNow(new Date(log.flightDate), { addSuffix: true })}
+                          {formatDistanceToNow(new Date(log.flightDate), { addSuffix: true, locale: es })}
                         </TableCell>
                       </TableRow>
                     );

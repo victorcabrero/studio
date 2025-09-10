@@ -27,7 +27,7 @@ const menuItems = [
   {
     href: '/dashboard',
     icon: Home,
-    label: 'Dashboard',
+    label: 'Panel',
   },
   {
     href: '/drones',
@@ -37,22 +37,22 @@ const menuItems = [
   {
     href: '/flights',
     icon: Plane,
-    label: 'Flight Log',
+    label: 'Registro de Vuelos',
   },
   {
     href: '/maintenance',
     icon: Wrench,
-    label: 'Maintenance',
+    label: 'Mantenimiento',
   },
   {
     href: '/risk-assessment',
     icon: BrainCircuit,
-    label: 'AI Risk Assessment',
+    label: 'Evaluación de Riesgos IA',
   },
   {
     href: '/geofencing',
     icon: Map,
-    label: 'Geofencing',
+    label: 'Geocercas',
   },
 ];
 
@@ -87,9 +87,9 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
              <Link href="#" legacyBehavior passHref>
-              <SidebarMenuButton as="a" tooltip="Settings">
+              <SidebarMenuButton as="a" tooltip="Configuración">
                 <Settings className="size-5" />
-                <span>Settings</span>
+                <span>Configuración</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>

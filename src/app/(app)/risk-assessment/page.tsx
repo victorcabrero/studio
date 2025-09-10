@@ -38,10 +38,10 @@ import { Loader2, CheckCircle, XCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
-  location: z.string().min(3, 'Location must be at least 3 characters.'),
-  weatherConditions: z.string().min(5, 'Please provide more detail on weather conditions.'),
-  droneType: z.string().min(1, 'Please select a drone.'),
-  flightPurpose: z.string().min(10, 'Flight purpose must be at least 10 characters.'),
+  location: z.string().min(3, 'La ubicación debe tener al menos 3 caracteres.'),
+  weatherConditions: z.string().min(5, 'Por favor, proporciona más detalles sobre las condiciones climáticas.'),
+  droneType: z.string().min(1, 'Por favor, selecciona un drone.'),
+  flightPurpose: z.string().min(10, 'El propósito del vuelo debe tener al menos 10 caracteres.'),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -72,24 +72,24 @@ export default function RiskAssessmentPage() {
     } else {
       toast({
         variant: 'destructive',
-        title: 'Assessment Failed',
-        description: result.error || 'An unknown error occurred.',
+        title: 'Evaluación Fallida',
+        description: result.error || 'Ocurrió un error desconocido.',
       });
     }
   }
 
   return (
     <div className="flex min-h-screen w-full flex-col">
-      <Header title="AI Risk Assessment" />
+      <Header title="Evaluación de Riesgos con IA" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
         <div className="mx-auto grid w-full max-w-4xl gap-6">
           <Card>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)}>
                 <CardHeader>
-                  <CardTitle>Assess Flight Risk</CardTitle>
+                  <CardTitle>Evaluar Riesgo de Vuelo</CardTitle>
                   <CardDescription>
-                    Fill in the details below to get an AI-powered risk assessment for your drone operation.
+                    Completa los detalles a continuación para obtener una evaluación de riesgos impulsada por IA para tu operación de drones.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="grid gap-6">
@@ -99,9 +99,9 @@ export default function RiskAssessmentPage() {
                       name="location"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Location</FormLabel>
+                          <FormLabel>Ubicación</FormLabel>
                           <FormControl>
-                            <Input placeholder="e.g., Downtown San Francisco" {...field} />
+                            <Input placeholder="ej., Centro de San Francisco" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -112,11 +112,11 @@ export default function RiskAssessmentPage() {
                       name="droneType"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Drone Type</FormLabel>
+                          <FormLabel>Tipo de Drone</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue placeholder="Select a drone from your fleet" />
+                                <SelectValue placeholder="Selecciona un drone de tu flota" />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
@@ -137,9 +137,9 @@ export default function RiskAssessmentPage() {
                     name="weatherConditions"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Current Weather Conditions</FormLabel>
+                        <FormLabel>Condiciones Climáticas Actuales</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g., Sunny, 15 mph winds from NW, 65°F" {...field} />
+                          <Input placeholder="ej., Soleado, vientos de 15 mph del NW, 18°C" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -150,10 +150,10 @@ export default function RiskAssessmentPage() {
                     name="flightPurpose"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Purpose of Flight</FormLabel>
+                        <FormLabel>Propósito del Vuelo</FormLabel>
                         <FormControl>
                           <Textarea
-                            placeholder="e.g., Real estate photography for a high-rise building."
+                            placeholder="ej., Fotografía inmobiliaria para un edificio de gran altura."
                             className="min-h-32"
                             {...field}
                           />
@@ -166,7 +166,7 @@ export default function RiskAssessmentPage() {
                 <CardFooter>
                   <Button type="submit" disabled={isLoading}>
                     {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Assess Risk
+                    Evaluar Riesgo
                   </Button>
                 </CardFooter>
               </form>
@@ -176,24 +176,24 @@ export default function RiskAssessmentPage() {
           {isLoading && (
             <Card className="flex flex-col items-center justify-center p-12">
               <Loader2 className="h-12 w-12 animate-spin text-muted-foreground" />
-              <p className="mt-4 text-muted-foreground">AI is analyzing the risks...</p>
+              <p className="mt-4 text-muted-foreground">La IA está analizando los riesgos...</p>
             </Card>
           )}
 
           {assessmentResult && (
             <Card className="bg-card">
               <CardHeader>
-                <CardTitle>Assessment Result</CardTitle>
+                <CardTitle>Resultado de la Evaluación</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div
                   className={`flex items-center gap-4 rounded-lg border p-6 ${
-                    assessmentResult.recommendation === 'Go'
+                    assessmentResult.recommendation === 'Proceder'
                       ? 'border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-950'
                       : 'border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950'
                   }`}
                 >
-                  {assessmentResult.recommendation === 'Go' ? (
+                  {assessmentResult.recommendation === 'Proceder' ? (
                     <CheckCircle className="h-10 w-10 shrink-0 text-green-500" />
                   ) : (
                     <XCircle className="h-10 w-10 shrink-0 text-red-500" />
@@ -201,14 +201,14 @@ export default function RiskAssessmentPage() {
                   <div>
                     <h3 className="text-2xl font-bold">{assessmentResult.recommendation}</h3>
                     <p className="text-muted-foreground">
-                      {assessmentResult.recommendation === 'Go'
-                        ? 'Conditions appear favorable for flight.'
-                        : 'Flight is not recommended due to identified risks.'}
+                      {assessmentResult.recommendation === 'Proceder'
+                        ? 'Las condiciones parecen favorables para el vuelo.'
+                        : 'No se recomienda el vuelo debido a los riesgos identificados.'}
                     </p>
                   </div>
                 </div>
                 <div>
-                  <h4 className="font-semibold">Detailed Risk Assessment:</h4>
+                  <h4 className="font-semibold">Evaluación de Riesgos Detallada:</h4>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                     {assessmentResult.riskAssessment}
                   </p>

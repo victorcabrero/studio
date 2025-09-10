@@ -36,6 +36,7 @@ import {
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { format, formatDistanceToNow } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 type DroneDetailPageProps = {
   params: {
@@ -44,22 +45,22 @@ type DroneDetailPageProps = {
 };
 
 const statusIcons: Record<DroneStatus, React.ReactNode> = {
-  Operational: <CheckCircle2 className="h-5 w-5 text-green-500" />,
-  'Under Maintenance': <Wrench className="h-5 w-5 text-amber-500" />,
-  'In Flight': <Plane className="h-5 w-5 text-blue-500 animate-pulse" />,
-  Inactive: <Ban className="h-5 w-5 text-slate-500" />,
+  Operacional: <CheckCircle2 className="h-5 w-5 text-green-500" />,
+  'En Mantenimiento': <Wrench className="h-5 w-5 text-amber-500" />,
+  'En Vuelo': <Plane className="h-5 w-5 text-blue-500 animate-pulse" />,
+  Inactivo: <Ban className="h-5 w-5 text-slate-500" />,
 };
 
 const statusColors: Record<DroneStatus, string> = {
-  Operational: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-  'Under Maintenance': 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
-  'In Flight': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-  Inactive: 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200',
+  Operacional: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+  'En Mantenimiento': 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
+  'En Vuelo': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
+  Inactivo: 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200',
 };
 
 const getDronePilot = (drone: Drone) => {
   if (!drone.pilotId) return { name: 'N/A' };
-  return pilots.find((p) => p.id === drone.pilotId) || { name: 'Unknown' };
+  return pilots.find((p) => p.id === drone.pilotId) || { name: 'Desconocido' };
 };
 
 export default function DroneDetailPage({ params }: DroneDetailPageProps) {
@@ -98,8 +99,8 @@ export default function DroneDetailPage({ params }: DroneDetailPageProps) {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>Specifications</CardTitle>
-              <CardDescription>Key details about {drone.model}</CardDescription>
+              <CardTitle>Especificaciones</CardTitle>
+              <CardDescription>Detalles clave sobre {drone.model}</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
               <div className="flex items-start gap-4">
@@ -107,7 +108,7 @@ export default function DroneDetailPage({ params }: DroneDetailPageProps) {
                   {statusIcons[drone.status]}
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Status</p>
+                  <p className="text-sm text-muted-foreground">Estado</p>
                   <p className="font-medium">{drone.status}</p>
                 </div>
               </div>
@@ -117,7 +118,7 @@ export default function DroneDetailPage({ params }: DroneDetailPageProps) {
                   <User className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Current Pilot</p>
+                  <p className="text-sm text-muted-foreground">Piloto Actual</p>
                   <p className="font-medium">{dronePilot.name}</p>
                 </div>
               </div>
@@ -127,7 +128,7 @@ export default function DroneDetailPage({ params }: DroneDetailPageProps) {
                     <Hash className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Serial Number</p>
+                  <p className="text-sm text-muted-foreground">Número de Serie</p>
                   <p className="font-mono text-sm">{drone.serialNumber}</p>
                 </div>
               </div>
@@ -137,9 +138,9 @@ export default function DroneDetailPage({ params }: DroneDetailPageProps) {
                     <Calendar className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Last Maintenance</p>
+                  <p className="text-sm text-muted-foreground">Último Mantenimiento</p>
                   <p className="font-medium">
-                    {format(new Date(drone.lastMaintenanceDate), 'PPP')}
+                    {format(new Date(drone.lastMaintenanceDate), 'PPP', { locale: es })}
                   </p>
                 </div>
               </div>
@@ -150,23 +151,23 @@ export default function DroneDetailPage({ params }: DroneDetailPageProps) {
         <div className="grid gap-4 md:gap-8 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle>Flight History</CardTitle>
+              <CardTitle>Historial de Vuelos</CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Pilot</TableHead>
-                    <TableHead>Location</TableHead>
-                    <TableHead>Duration</TableHead>
+                    <TableHead>Fecha</TableHead>
+                    <TableHead>Piloto</TableHead>
+                    <TableHead>Ubicación</TableHead>
+                    <TableHead>Duración</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {droneFlights.map((log) => (
                     <TableRow key={log.id}>
                       <TableCell>
-                        {formatDistanceToNow(new Date(log.flightDate), { addSuffix: true })}
+                        {formatDistanceToNow(new Date(log.flightDate), { addSuffix: true, locale: es })}
                       </TableCell>
                        <TableCell>{pilots.find(p => p.id === log.pilotId)?.name}</TableCell>
                       <TableCell>{log.location}</TableCell>
@@ -179,26 +180,26 @@ export default function DroneDetailPage({ params }: DroneDetailPageProps) {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>Maintenance Log</CardTitle>
+              <CardTitle>Registro de Mantenimiento</CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Task</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead>Fecha</TableHead>
+                    <TableHead>Tarea</TableHead>
+                    <TableHead>Estado</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {droneMaintenance.map((task) => (
                     <TableRow key={task.id}>
                       <TableCell>
-                        {format(new Date(task.scheduledDate), 'PPP')}
+                        {format(new Date(task.scheduledDate), 'PPP', { locale: es })}
                       </TableCell>
                       <TableCell className="max-w-[200px] truncate">{task.task}</TableCell>
                       <TableCell>
-                        <Badge variant={task.status === 'Completed' ? 'default' : 'secondary'}>{task.status}</Badge>
+                        <Badge variant={task.status === 'Completado' ? 'default' : 'secondary'}>{task.status}</Badge>
                       </TableCell>
                     </TableRow>
                   ))}

@@ -21,25 +21,26 @@ import { drones, pilots } from '@/lib/data';
 import { Drone, DroneStatus } from '@/lib/types';
 import { CheckCircle2, Wrench, Plane, Ban, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 const statusIcons: Record<DroneStatus, React.ReactNode> = {
-  Operational: <CheckCircle2 className="text-green-500" />,
-  'Under Maintenance': <Wrench className="text-amber-500" />,
-  'In Flight': <Plane className="text-blue-500 animate-pulse" />,
-  Inactive: <Ban className="text-slate-500" />,
+  Operacional: <CheckCircle2 className="text-green-500" />,
+  'En Mantenimiento': <Wrench className="text-amber-500" />,
+  'En Vuelo': <Plane className="text-blue-500 animate-pulse" />,
+  Inactivo: <Ban className="text-slate-500" />,
 };
 
 const statusColors: Record<DroneStatus, string> = {
-  Operational: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-  'Under Maintenance': 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
-  'In Flight': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-  Inactive: 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200',
+  Operacional: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+  'En Mantenimiento': 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
+  'En Vuelo': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
+  Inactivo: 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200',
 };
 
 
 const getDronePilot = (drone: Drone) => {
   if (!drone.pilotId) return 'N/A';
-  return pilots.find((p) => p.id === drone.pilotId)?.name || 'Unknown';
+  return pilots.find((p) => p.id === drone.pilotId)?.name || 'Desconocido';
 };
 
 export default function DronesPage() {
@@ -50,15 +51,15 @@ export default function DronesPage() {
         <Card>
           <CardHeader className="flex flex-row items-center">
             <div className="grid gap-2">
-              <CardTitle>Drone Fleet</CardTitle>
+              <CardTitle>Flota de Drones</CardTitle>
               <CardDescription>
-                Manage and monitor all drones in your fleet.
+                Gestiona y monitorea todos los drones de tu flota.
               </CardDescription>
             </div>
             <Button asChild size="sm" className="ml-auto gap-1">
               <Link href="#">
                 <PlusCircle className="h-4 w-4" />
-                Add Drone
+                Añadir Drone
               </Link>
             </Button>
           </CardHeader>
@@ -66,12 +67,12 @@ export default function DronesPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Model</TableHead>
-                  <TableHead>Serial Number</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Location</TableHead>
-                  <TableHead>Current Pilot</TableHead>
-                  <TableHead>Last Maintenance</TableHead>
+                  <TableHead>Modelo</TableHead>
+                  <TableHead>Número de Serie</TableHead>
+                  <TableHead>Estado</TableHead>
+                  <TableHead>Ubicación</TableHead>
+                  <TableHead>Piloto Actual</TableHead>
+                  <TableHead>Último Mantenimiento</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -97,7 +98,7 @@ export default function DronesPage() {
                     <TableCell>{drone.location}</TableCell>
                     <TableCell>{getDronePilot(drone)}</TableCell>
                     <TableCell>
-                      {format(new Date(drone.lastMaintenanceDate), 'MMM d, yyyy')}
+                      {format(new Date(drone.lastMaintenanceDate), 'd MMM, yyyy', { locale: es })}
                     </TableCell>
                   </TableRow>
                 ))}

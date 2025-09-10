@@ -1,4 +1,4 @@
-export type DroneStatus = 'Operational' | 'Under Maintenance' | 'In Flight' | 'Inactive';
+export type DroneStatus = 'Operacional' | 'En Mantenimiento' | 'En Vuelo' | 'Inactivo';
 
 export type Drone = {
   id: string;
@@ -35,5 +35,5 @@ export type MaintenanceTask = {
   task: string;
   scheduledDate: string;
   completedDate?: string;
-  status: 'Scheduled' | 'In Progress' | 'Completed' | 'Overdue';
+  status: 'Programado' | 'En Progreso' | 'Completado' | 'Atrasado';
 };

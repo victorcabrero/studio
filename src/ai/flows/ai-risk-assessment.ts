@@ -1,27 +1,27 @@
 'use server';
 
 /**
- * @fileOverview An AI-powered risk assessment tool for drone operations.
+ * @fileOverview Herramienta de evaluación de riesgos impulsada por IA para operaciones con drones.
  *
- * - assessFlightRisk - A function that assesses the flight risk based on location and weather conditions.
- * - AssessFlightRiskInput - The input type for the assessFlightRisk function.
- * - AssessFlightRiskOutput - The return type for the assessFlightRisk function.
+ * - assessFlightRisk - Una función que evalúa el riesgo de vuelo basándose en la ubicación y las condiciones climáticas.
+ * - AssessFlightRiskInput - El tipo de entrada para la función assessFlightRisk.
+ * - AssessFlightRiskOutput - El tipo de retorno para la función assessFlightRisk.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AssessFlightRiskInputSchema = z.object({
-  location: z.string().describe('The location of the drone flight.'),
-  weatherConditions: z.string().describe('The current weather conditions at the location.'),
-  droneType: z.string().describe('The type of drone being used.'),
-  flightPurpose: z.string().describe('The purpose of the drone flight.'),
+  location: z.string().describe('La ubicación del vuelo del drone.'),
+  weatherConditions: z.string().describe('Las condiciones climáticas actuales en la ubicación.'),
+  droneType: z.string().describe('El tipo de drone que se utiliza.'),
+  flightPurpose: z.string().describe('El propósito del vuelo del drone.'),
 });
 export type AssessFlightRiskInput = z.infer<typeof AssessFlightRiskInputSchema>;
 
 const AssessFlightRiskOutputSchema = z.object({
-  recommendation: z.enum(['Go', 'No Go']).describe('The recommendation for the drone flight.'),
-  riskAssessment: z.string().describe('A detailed risk assessment based on the input data.'),
+  recommendation: z.enum(['Proceder', 'No Proceder']).describe('La recomendación para el vuelo del drone.'),
+  riskAssessment: z.string().describe('Una evaluación de riesgos detallada basada en los datos de entrada.'),
 });
 export type AssessFlightRiskOutput = z.infer<typeof AssessFlightRiskOutputSchema>;
 
@@ -33,14 +33,14 @@ const prompt = ai.definePrompt({
   name: 'assessFlightRiskPrompt',
   input: {schema: AssessFlightRiskInputSchema},
   output: {schema: AssessFlightRiskOutputSchema},
-  prompt: `You are an AI-powered risk assessment tool for drone operations. Analyze the provided location and weather conditions to provide a flight recommendation ('Go' or 'No Go') and a detailed risk assessment.
+  prompt: `Eres una herramienta de evaluación de riesgos impulsada por IA para operaciones con drones. Analiza la ubicación y las condiciones climáticas proporcionadas para dar una recomendación de vuelo ('Proceder' o 'No Proceder') y una evaluación de riesgos detallada.
 
-Location: {{{location}}}
-Weather Conditions: {{{weatherConditions}}}
-Drone Type: {{{droneType}}}
-Flight Purpose: {{{flightPurpose}}}
+Ubicación: {{{location}}}
+Condiciones Climáticas: {{{weatherConditions}}}
+Tipo de Drone: {{{droneType}}}
+Propósito del Vuelo: {{{flightPurpose}}}
 
-Based on this information, provide a recommendation and a detailed risk assessment.
+Basado en esta información, proporciona una recomendación y una evaluación de riesgos detallada.
 `,  
 });
 

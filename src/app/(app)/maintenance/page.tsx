@@ -21,31 +21,32 @@ import { drones, maintenanceTasks } from '@/lib/data';
 import { MaintenanceTask } from '@/lib/types';
 import { PlusCircle, Wrench, Check, Clock } from 'lucide-react';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 const statusBadgeVariant: Record<MaintenanceTask['status'], 'default' | 'secondary' | 'destructive' | 'outline'> = {
-    'Scheduled': 'secondary',
-    'In Progress': 'outline',
-    'Completed': 'default',
-    'Overdue': 'destructive'
+    'Programado': 'secondary',
+    'En Progreso': 'outline',
+    'Completado': 'default',
+    'Atrasado': 'destructive'
 };
 
 export default function MaintenancePage() {
   return (
     <div className="flex min-h-screen w-full flex-col">
-      <Header title="Maintenance" />
+      <Header title="Mantenimiento" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
         <Card>
           <CardHeader className="flex flex-row items-center">
             <div className="grid gap-2">
-              <CardTitle>Maintenance Schedule</CardTitle>
+              <CardTitle>Programa de Mantenimiento</CardTitle>
               <CardDescription>
-                Track and schedule maintenance for your drone fleet.
+                Rastrea y programa el mantenimiento de tu flota de drones.
               </CardDescription>
             </div>
             <Button asChild size="sm" className="ml-auto gap-1">
               <Link href="#">
                 <PlusCircle className="h-4 w-4" />
-                Schedule Task
+                Programar Tarea
               </Link>
             </Button>
           </CardHeader>
@@ -54,10 +55,10 @@ export default function MaintenancePage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Drone</TableHead>
-                  <TableHead>Task</TableHead>
-                  <TableHead>Scheduled Date</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Completed On</TableHead>
+                  <TableHead>Tarea</TableHead>
+                  <TableHead>Fecha Programada</TableHead>
+                  <TableHead>Estado</TableHead>
+                  <TableHead>Completado el</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -70,19 +71,19 @@ export default function MaintenancePage() {
                           href={`/drones/${drone?.id}`}
                           className="font-medium text-primary hover:underline"
                         >
-                          {drone?.model || 'Unknown Drone'}
+                          {drone?.model || 'Drone Desconocido'}
                         </Link>
                       </TableCell>
                       <TableCell className="max-w-[300px] truncate">{task.task}</TableCell>
                       <TableCell>
-                        {format(new Date(task.scheduledDate), 'PPP')}
+                        {format(new Date(task.scheduledDate), 'PPP', { locale: es })}
                       </TableCell>
                       <TableCell>
                         <Badge variant={statusBadgeVariant[task.status]}>{task.status}</Badge>
                       </TableCell>
                       <TableCell>
                         {task.completedDate
-                          ? format(new Date(task.completedDate), 'PPP')
+                          ? format(new Date(task.completedDate), 'PPP', { locale: es })
                           : 'N/A'}
                       </TableCell>
                     </TableRow>
