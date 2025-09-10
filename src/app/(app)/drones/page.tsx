@@ -49,7 +49,7 @@ const getDronePilot = (drone: Drone) => {
 export default function DronesPage() {
 
   const handleExportCSV = () => {
-    const headers = ['ID', 'Modelo', 'Número de Serie', 'Fecha de Fabricación', 'Último Mantenimiento', 'Estado', 'Ubicación', 'Piloto'];
+    const headers = ['ID', 'Modelo', 'Número de Serie', 'Fecha de Fabricación', 'Último Mantenimiento', 'Estado', 'Base', 'Piloto'];
     
     const csvRows = [
         headers.join(','),
@@ -112,7 +112,7 @@ export default function DronesPage() {
                   <TableHead>Modelo</TableHead>
                   <TableHead className="hidden md:table-cell">Número de Serie</TableHead>
                   <TableHead>Estado</TableHead>
-                  <TableHead className="hidden md:table-cell">Ubicación</TableHead>
+                  <TableHead className="hidden md:table-cell">Base</TableHead>
                   <TableHead className="hidden lg:table-cell">Piloto Actual</TableHead>
                   <TableHead className="hidden lg:table-cell">Último Mantenimiento</TableHead>
                   <TableHead><span className="sr-only">Acciones</span></TableHead>
