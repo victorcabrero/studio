@@ -22,6 +22,7 @@ import {
   ChevronLeft,
   Users,
   ShieldCheck,
+  BarChart2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -60,6 +61,11 @@ const menuItems = [
     href: '/risk-assessment',
     icon: BrainCircuit,
     label: 'Evaluación de Riesgos IA',
+  },
+  {
+    href: '/statistics',
+    icon: BarChart2,
+    label: 'Estadísticas',
   },
 ];
 
