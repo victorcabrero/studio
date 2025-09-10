@@ -19,7 +19,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { drones, pilots } from '@/lib/data';
 import { Drone, DroneStatus } from '@/lib/types';
-import { CheckCircle2, Wrench, Plane, Ban, PlusCircle, Pencil, MoreHorizontal } from 'lucide-react';
+import { CheckCircle2, Wrench, Plane, Ban, PlusCircle, MoreHorizontal } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
@@ -69,11 +69,11 @@ export default function DronesPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Modelo</TableHead>
-                  <TableHead>Número de Serie</TableHead>
+                  <TableHead className="hidden md:table-cell">Número de Serie</TableHead>
                   <TableHead>Estado</TableHead>
-                  <TableHead>Ubicación</TableHead>
-                  <TableHead>Piloto Actual</TableHead>
-                  <TableHead>Último Mantenimiento</TableHead>
+                  <TableHead className="hidden md:table-cell">Ubicación</TableHead>
+                  <TableHead className="hidden lg:table-cell">Piloto Actual</TableHead>
+                  <TableHead className="hidden lg:table-cell">Último Mantenimiento</TableHead>
                   <TableHead><span className="sr-only">Acciones</span></TableHead>
                 </TableRow>
               </TableHeader>
@@ -88,18 +88,18 @@ export default function DronesPage() {
                         {drone.model}
                       </Link>
                     </TableCell>
-                    <TableCell className="font-mono text-xs">{drone.serialNumber}</TableCell>
+                    <TableCell className="hidden md:table-cell font-mono text-xs">{drone.serialNumber}</TableCell>
                     <TableCell>
                       <Badge
                         className={`flex items-center justify-center gap-2 max-w-fit ${statusColors[drone.status]}`}
                       >
                         {statusIcons[drone.status]}
-                        {drone.status}
+                        <span className="hidden sm:inline">{drone.status}</span>
                       </Badge>
                     </TableCell>
-                    <TableCell>{drone.location}</TableCell>
-                    <TableCell>{getDronePilot(drone)}</TableCell>
-                    <TableCell>
+                    <TableCell className="hidden md:table-cell">{drone.location}</TableCell>
+                    <TableCell className="hidden lg:table-cell">{getDronePilot(drone)}</TableCell>
+                    <TableCell className="hidden lg:table-cell">
                       {format(new Date(drone.lastMaintenanceDate), 'd MMM, yyyy', { locale: es })}
                     </TableCell>
                     <TableCell>

@@ -19,9 +19,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { drones, maintenanceTasks } from '@/lib/data';
 import { MaintenanceTask } from '@/lib/types';
-import { PlusCircle, Wrench, Check, Clock } from 'lucide-react';
+import { PlusCircle, MoreHorizontal } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
+
 
 const statusBadgeVariant: Record<MaintenanceTask['status'], 'default' | 'secondary' | 'destructive' | 'outline'> = {
     'Programado': 'secondary',
@@ -44,7 +46,7 @@ export default function MaintenancePage() {
               </CardDescription>
             </div>
             <Button asChild size="sm" className="ml-auto gap-1">
-              <Link href="#">
+              <Link href="/maintenance/new">
                 <PlusCircle className="h-4 w-4" />
                 Programar Tarea
               </Link>
@@ -59,6 +61,7 @@ export default function MaintenancePage() {
                   <TableHead>Fecha Programada</TableHead>
                   <TableHead>Estado</TableHead>
                   <TableHead>Completado el</TableHead>
+                  <TableHead><span className="sr-only">Acciones</span></TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -86,6 +89,22 @@ export default function MaintenancePage() {
                           ? format(new Date(task.completedDate), 'PPP', { locale: es })
                           : 'N/A'}
                       </TableCell>
+                       <TableCell>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button aria-haspopup="true" size="icon" variant="ghost">
+                                <MoreHorizontal className="h-4 w-4" />
+                                <span className="sr-only">Alternar menú</span>
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem asChild>
+                                <Link href={`/maintenance/${task.id}/edit`}>Editar</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>Eliminar</DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                     </TableCell>
                     </TableRow>
                   );
                 })}

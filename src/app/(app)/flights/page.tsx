@@ -17,9 +17,10 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { drones, flightLogs, pilots } from '@/lib/data';
-import { PlusCircle, Plane, Gauge, Clock, Cloud, MapPin } from 'lucide-react';
+import { PlusCircle, Plane, Gauge, Clock, Cloud, MapPin, MoreHorizontal } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 export default function FlightsPage() {
   return (
@@ -35,7 +36,7 @@ export default function FlightsPage() {
               </CardDescription>
             </div>
             <Button asChild size="sm" className="ml-auto gap-1">
-              <Link href="#">
+              <Link href="/flights/new">
                 <PlusCircle className="h-4 w-4" />
                 Registrar Vuelo
               </Link>
@@ -54,6 +55,7 @@ export default function FlightsPage() {
                   <TableHead><div className="flex items-center gap-2"><Clock className="h-4 w-4" />Duración</div></TableHead>
                   <TableHead><div className="flex items-center gap-2"><Gauge className="h-4 w-4" />Distancia</div></TableHead>
                   <TableHead><div className="flex items-center gap-2"><Cloud className="h-4 w-4" />Clima</div></TableHead>
+                  <TableHead><span className="sr-only">Acciones</span></TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -78,6 +80,22 @@ export default function FlightsPage() {
                       <TableCell>{log.duration} mins</TableCell>
                       <TableCell>{log.distance} km</TableCell>
                       <TableCell>{log.weather}</TableCell>
+                      <TableCell>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Alternar menú</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem asChild>
+                             <Link href={`/flights/${log.id}/edit`}>Editar</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem>Eliminar</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
                     </TableRow>
                   );
                 })}

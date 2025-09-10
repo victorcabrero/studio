@@ -18,7 +18,8 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { pilots, flightLogs } from '@/lib/data';
-import { PlusCircle, Award, Plane } from 'lucide-react';
+import { PlusCircle, Award, Plane, MoreHorizontal } from 'lucide-react';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 
 export default function PilotsPage() {
   return (
@@ -34,7 +35,7 @@ export default function PilotsPage() {
               </CardDescription>
             </div>
             <Button asChild size="sm" className="ml-auto gap-1">
-              <Link href="#">
+              <Link href="/pilots/new">
                 <PlusCircle className="h-4 w-4" />
                 Añadir Piloto
               </Link>
@@ -48,6 +49,7 @@ export default function PilotsPage() {
                   <TableHead>Nº de Licencia</TableHead>
                   <TableHead>Vuelos Totales</TableHead>
                   <TableHead>Certificaciones</TableHead>
+                  <TableHead><span className="sr-only">Acciones</span></TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -81,6 +83,22 @@ export default function PilotsPage() {
                             </Badge>
                           ))}
                         </div>
+                      </TableCell>
+                      <TableCell>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button aria-haspopup="true" size="icon" variant="ghost">
+                              <MoreHorizontal className="h-4 w-4" />
+                              <span className="sr-only">Alternar menú</span>
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem asChild>
+                               <Link href={`/pilots/${pilot.id}/edit`}>Editar</Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>Eliminar</DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </TableCell>
                     </TableRow>
                   );
