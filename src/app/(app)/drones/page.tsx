@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import jsPDF from 'jspdf';
+import 'jspdf-autotable';
 import { Header } from '@/components/layout/header';
 import {
   Card,
@@ -25,6 +27,18 @@ import { CheckCircle2, Wrench, Plane, Ban, PlusCircle, MoreHorizontal, FileDown 
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
+
+// Extending window interface for jspdf-autotable
+declare global {
+  interface Window {
+    jsPDF: typeof jsPDF;
+  }
+}
+
+interface jsPDFWithAutoTable extends jsPDF {
+  autoTable: (options: any) => jsPDF;
+}
+
 
 const statusIcons: Record<DroneStatus, React.ReactNode> = {
   Operacional: <CheckCircle2 className="text-green-500" />,
@@ -78,6 +92,49 @@ export default function DronesPage() {
     link.click();
     document.body.removeChild(link);
   };
+  
+  const handleExportPDF = () => {
+    const doc = new jsPDF() as jsPDFWithAutoTable;
+    
+    doc.setFontSize(18);
+    doc.text('Informe de Flota de Drones', 14, 22);
+    doc.setFontSize(11);
+    doc.setTextColor(100);
+    doc.text(`Fecha de generación: ${format(new Date(), 'd MMM, yyyy')}`, 14, 28);
+
+
+    const tableColumn = ['Modelo', 'Número de Serie', 'Estado', 'Base', 'Piloto', 'Último Mantenimiento'];
+    const tableRows: (string | null)[][] = [];
+
+    drones.forEach(drone => {
+      const droneData = [
+        drone.model,
+        drone.serialNumber,
+        drone.status,
+        drone.location,
+        getDronePilot(drone),
+        format(new Date(drone.lastMaintenanceDate), 'd MMM, yyyy', { locale: es })
+      ];
+      tableRows.push(droneData);
+    });
+
+    doc.autoTable({
+        head: [tableColumn],
+        body: tableRows,
+        startY: 35,
+        headStyles: { fillColor: [22, 163, 74] },
+        didDrawPage: (data) => {
+            // Footer
+            const str = `Página ${doc.internal.getNumberOfPages()}`;
+            doc.setFontSize(10);
+            const pageSize = doc.internal.pageSize;
+            const pageHeight = pageSize.height ? pageSize.height : pageSize.getHeight();
+            doc.text(str, data.settings.margin.left, pageHeight - 10);
+        }
+    });
+
+    doc.save('reporte-drones.pdf');
+  };
 
 
   return (
@@ -93,6 +150,10 @@ export default function DronesPage() {
               </CardDescription>
             </div>
             <div className="ml-auto flex items-center gap-2">
+               <Button onClick={handleExportPDF} size="sm" variant="outline" className="gap-1">
+                <FileDown className="h-4 w-4" />
+                Exportar a PDF
+              </Button>
                <Button onClick={handleExportCSV} size="sm" variant="outline" className="gap-1">
                 <FileDown className="h-4 w-4" />
                 Exportar a CSV
