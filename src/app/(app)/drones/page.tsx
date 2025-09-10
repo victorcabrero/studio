@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { Header } from '@/components/layout/header';
 import {
@@ -19,7 +21,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { drones, pilots } from '@/lib/data';
 import { Drone, DroneStatus } from '@/lib/types';
-import { CheckCircle2, Wrench, Plane, Ban, PlusCircle, MoreHorizontal } from 'lucide-react';
+import { CheckCircle2, Wrench, Plane, Ban, PlusCircle, MoreHorizontal, FileDown } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
@@ -45,6 +47,39 @@ const getDronePilot = (drone: Drone) => {
 };
 
 export default function DronesPage() {
+
+  const handleExportCSV = () => {
+    const headers = ['ID', 'Modelo', 'Número de Serie', 'Fecha de Fabricación', 'Último Mantenimiento', 'Estado', 'Ubicación', 'Piloto'];
+    
+    const csvRows = [
+        headers.join(','),
+        ...drones.map(drone => [
+            `"${drone.id}"`,
+            `"${drone.model}"`,
+            `"${drone.serialNumber}"`,
+            `"${format(new Date(drone.manufactureDate), 'yyyy-MM-dd')}"`,
+            `"${format(new Date(drone.lastMaintenanceDate), 'yyyy-MM-dd')}"`,
+            `"${drone.status}"`,
+            `"${drone.location}"`,
+            `"${getDronePilot(drone)}"`
+        ].join(','))
+    ];
+    
+    const csvContent = csvRows.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    if (link.href) {
+        URL.revokeObjectURL(link.href);
+    }
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.setAttribute('download', 'drones.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+
   return (
     <div className="flex min-h-screen w-full flex-col">
       <Header title="Drones" />
@@ -57,12 +92,18 @@ export default function DronesPage() {
                 Gestiona y monitorea todos los drones de tu flota.
               </CardDescription>
             </div>
-            <Button asChild size="sm" className="ml-auto gap-1">
-              <Link href="/drones/new">
-                <PlusCircle className="h-4 w-4" />
-                Añadir Drone
-              </Link>
-            </Button>
+            <div className="ml-auto flex items-center gap-2">
+               <Button onClick={handleExportCSV} size="sm" variant="outline" className="gap-1">
+                <FileDown className="h-4 w-4" />
+                Exportar a CSV
+              </Button>
+              <Button asChild size="sm" className="gap-1">
+                <Link href="/drones/new">
+                  <PlusCircle className="h-4 w-4" />
+                  Añadir Drone
+                </Link>
+              </Button>
+            </div>
           </CardHeader>
           <CardContent>
             <Table>
