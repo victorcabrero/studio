@@ -25,6 +25,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
+import { pilots } from '@/lib/data';
 
 const formSchema = z.object({
   name: z.string().min(3, 'El nombre debe tener al menos 3 caracteres.'),
@@ -48,10 +49,12 @@ export default function NewPilotPage() {
   });
 
   function onSubmit(values: FormValues) {
-    console.log({
+    const newPilot = {
+        id: `pilot-${pilots.length + 1}`,
         ...values,
         certifications: values.certifications.split(',').map(c => c.trim()),
-    });
+    };
+    pilots.push(newPilot);
     toast({
       title: 'Piloto Añadido',
       description: `El piloto ${values.name} ha sido añadido exitosamente.`,

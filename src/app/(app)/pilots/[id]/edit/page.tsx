@@ -42,7 +42,8 @@ export default function EditPilotPage() {
   const { toast } = useToast();
   const pilotId = params.id as string;
   
-  const pilot = pilots.find(p => p.id === pilotId);
+  const pilotIndex = pilots.findIndex(p => p.id === pilotId);
+  const pilot = pilots[pilotIndex];
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -62,10 +63,14 @@ export default function EditPilotPage() {
   }
 
   function onSubmit(values: FormValues) {
-    console.log({
-        ...values,
-        certifications: values.certifications.split(',').map(c => c.trim()),
-    });
+    if (pilotIndex === -1) return;
+    
+    pilots[pilotIndex] = {
+      ...pilots[pilotIndex],
+      ...values,
+      certifications: values.certifications.split(',').map(c => c.trim()),
+    };
+
     toast({
       title: 'Piloto Actualizado',
       description: `El piloto ${values.name} ha sido actualizado exitosamente.`,
