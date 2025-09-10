@@ -20,6 +20,7 @@ import {
   BrainCircuit,
   Settings,
   ChevronLeft,
+  Users,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -33,6 +34,11 @@ const menuItems = [
     href: '/drones',
     icon: Icons.drone,
     label: 'Drones',
+  },
+  {
+    href: '/pilots',
+    icon: Users,
+    label: 'Pilotos',
   },
   {
     href: '/flights',

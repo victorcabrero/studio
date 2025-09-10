@@ -16,6 +16,7 @@ export type Pilot = {
   id: string;
   name: string;
   licenseNumber: string;
+  certifications: string[];
 };
 
 export type FlightLog = {
