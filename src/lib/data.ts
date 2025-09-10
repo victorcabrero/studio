@@ -25,7 +25,7 @@ export const drones: Drone[] = [
     manufactureDate: '2023-08-20',
     lastMaintenanceDate: '2024-06-25',
     status: 'En Mantenimiento',
-    location: 'Almacén A',
+    location: 'Base GREA',
     imageId: 'drone-2-main',
   },
   {
@@ -57,7 +57,7 @@ export const drones: Drone[] = [
     manufactureDate: '2023-09-01',
     lastMaintenanceDate: '2024-07-22',
     status: 'Inactivo',
-    location: 'Almacén B',
+    location: 'Base GREA',
     imageId: 'drone-5-main',
   },
   {
