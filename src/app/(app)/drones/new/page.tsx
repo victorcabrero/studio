@@ -62,13 +62,21 @@ export default function NewDronePage() {
       serialNumber: '',
       status: 'Inactivo',
       location: '',
-      pilotId: '',
+      pilotId: 'none',
     },
   });
 
   function onSubmit(values: FormValues) {
-    // Aquí es donde manejarías el envío del formulario, por ejemplo, a una API.
-    console.log(values);
+    const newDrone = {
+      id: `drone-${drones.length + 1}-${Date.now()}`,
+      ...values,
+      manufactureDate: format(values.manufactureDate, 'yyyy-MM-dd'),
+      lastMaintenanceDate: format(values.manufactureDate, 'yyyy-MM-dd'),
+      pilotId: values.pilotId === 'none' ? undefined : values.pilotId,
+      imageId: 'drone-1-main',
+    };
+    drones.push(newDrone);
+
     toast({
       title: 'Drone Añadido',
       description: `El drone ${values.model} ha sido añadido exitosamente.`,
@@ -199,7 +207,7 @@ export default function NewDronePage() {
                     <FormItem>
                       <FormLabel>Asignar Piloto (Opcional)</FormLabel>
                        <Select 
-                          onValueChange={(value) => field.onChange(value === 'none' ? '' : value)} 
+                          onValueChange={field.onChange} 
                           defaultValue={field.value || 'none'}
                         >
                         <FormControl>

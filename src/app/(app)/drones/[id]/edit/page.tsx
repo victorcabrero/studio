@@ -59,7 +59,8 @@ export default function EditDronePage() {
   const { toast } = useToast();
   const droneId = params.id as string;
 
-  const drone = drones.find(d => d.id === droneId);
+  const droneIndex = drones.findIndex(d => d.id === droneId);
+  const drone = drones[droneIndex];
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -70,7 +71,7 @@ export default function EditDronePage() {
       form.reset({
         ...drone,
         manufactureDate: new Date(drone.manufactureDate),
-        pilotId: drone.pilotId || "",
+        pilotId: drone.pilotId || "none",
       });
     }
   }, [drone, form]);
@@ -81,7 +82,15 @@ export default function EditDronePage() {
 
 
   function onSubmit(values: FormValues) {
-    console.log(values);
+    if (droneIndex === -1) return;
+
+    drones[droneIndex] = {
+      ...drones[droneIndex],
+      ...values,
+      manufactureDate: format(values.manufactureDate, 'yyyy-MM-dd'),
+      pilotId: values.pilotId === 'none' ? undefined : values.pilotId,
+    };
+
     toast({
       title: 'Drone Actualizado',
       description: `El drone ${values.model} ha sido actualizado exitosamente.`,
@@ -176,7 +185,7 @@ export default function EditDronePage() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Estado</FormLabel>
-                       <Select onValueChange={field.onChange} defaultValue={field.value}>
+                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Selecciona un estado" />
@@ -212,8 +221,8 @@ export default function EditDronePage() {
                     <FormItem>
                       <FormLabel>Asignar Piloto (Opcional)</FormLabel>
                        <Select 
-                          onValueChange={(value) => field.onChange(value === 'none' ? '' : value)} 
-                          defaultValue={field.value || 'none'}
+                          onValueChange={field.onChange} 
+                          value={field.value || 'none'}
                         >
                         <FormControl>
                           <SelectTrigger>
