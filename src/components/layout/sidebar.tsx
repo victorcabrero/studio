@@ -21,6 +21,7 @@ import {
   Settings,
   ChevronLeft,
   Users,
+  ShieldCheck,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -49,6 +50,11 @@ const menuItems = [
     href: '/maintenance',
     icon: Wrench,
     label: 'Mantenimiento',
+  },
+  {
+    href: '/permission-management',
+    icon: ShieldCheck,
+    label: 'Gestión de Permisos',
   },
   {
     href: '/risk-assessment',

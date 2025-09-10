@@ -1,4 +1,4 @@
-import { Pilot, Drone, FlightLog, MaintenanceTask } from './types';
+import { Pilot, Drone, FlightLog, MaintenanceTask, PermissionEvent, Permission, PermissionLog } from './types';
 
 export const pilots: Pilot[] = [
   { id: 'pilot-1', name: 'Amelia Earhart', licenseNumber: 'PL-AE-98765', certifications: ['Licencia FAA Parte 107', 'Certificación de Inspección de Torres'] },
@@ -163,4 +163,78 @@ export const maintenanceTasks: MaintenanceTask[] = [
     scheduledDate: '2024-07-20',
     status: 'En Progreso',
   },
+];
+
+
+export const permissionEvents: PermissionEvent[] = [
+  {
+    id: 'event-1',
+    name: 'Operación Fotogramétrica en Centro Histórico',
+    description: 'Vuelo para levantamiento 3D del ayuntamiento y la catedral para el plan de urbanismo.',
+    date: '2024-09-15',
+    location: 'Plaza Mayor, Ciudad Capital',
+    status: 'Planificación'
+  },
+  {
+    id: 'event-2',
+    name: 'Inspección de Línea Eléctrica de Alta Tensión',
+    description: 'Revisión de 50km de línea eléctrica entre Subestación Norte y Subestación Sur.',
+    date: '2024-08-20',
+    location: 'Zona Rural, Provincia Norte',
+    status: 'Completado'
+  }
+];
+
+export const permissions: Permission[] = [
+  {
+    id: 'perm-1',
+    eventId: 'event-1',
+    name: 'Permiso de Vuelo en Espacio Aéreo Controlado (CTR)',
+    authority: 'AESA',
+    status: 'Aprobado',
+    requestDate: '2024-07-10',
+    resolutionDate: '2024-07-25'
+  },
+  {
+    id: 'perm-2',
+    eventId: 'event-1',
+    name: 'Autorización de Operaciones en Entorno Urbano',
+    authority: 'Ayuntamiento de Ciudad Capital',
+    status: 'En Revisión',
+    requestDate: '2024-07-12',
+  },
+  {
+    id: 'perm-3',
+    eventId: 'event-1',
+    name: 'Coordinación con Policía Local',
+    authority: 'Policía Local',
+    status: 'Pendiente',
+    requestDate: '2024-08-01',
+  },
+  {
+    id: 'perm-4',
+    eventId: 'event-2',
+    name: 'Permiso de Vuelo BVLOS',
+    authority: 'AESA',
+    status: 'Aprobado',
+    requestDate: '2024-07-01',
+    resolutionDate: '2024-07-15'
+  }
+];
+
+export const permissionLogs: PermissionLog[] = [
+    {
+        id: 'log-1',
+        permissionId: 'perm-1',
+        timestamp: '2024-07-25T11:00:00Z',
+        notes: 'Permiso aprobado con la condición de mantener una altura máxima de 100m AGL.',
+        author: 'Ana García (AESA)'
+    },
+    {
+        id: 'log-2',
+        permissionId: 'perm-2',
+        timestamp: '2024-07-28T09:30:00Z',
+        notes: 'Se solicita plan de vuelo detallado y análisis de riesgos específico para la zona.',
+        author: 'Carlos Ruiz (Ayuntamiento)'
+    }
 ];

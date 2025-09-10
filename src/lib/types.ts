@@ -38,3 +38,32 @@ export type MaintenanceTask = {
   completedDate?: string;
   status: 'Programado' | 'En Progreso' | 'Completado' | 'Atrasado';
 };
+
+export type PermissionStatus = 'Pendiente' | 'Aprobado' | 'Rechazado' | 'En Revisión';
+
+export type Permission = {
+  id: string;
+  eventId: string;
+  name: string;
+  status: PermissionStatus;
+  authority: string; // e.g., AESA, Ayuntamiento
+  requestDate: string;
+  resolutionDate?: string;
+};
+
+export type PermissionEvent = {
+  id: string;
+  name: string;
+  description: string;
+  date: string;
+  location: string;
+  status: 'Planificación' | 'En Progreso' | 'Completado' | 'Cancelado';
+};
+
+export type PermissionLog = {
+    id: string;
+    permissionId: string;
+    timestamp: string;
+    notes: string;
+    author: string;
+};
