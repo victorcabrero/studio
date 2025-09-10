@@ -55,11 +55,6 @@ const menuItems = [
     icon: BrainCircuit,
     label: 'Evaluación de Riesgos IA',
   },
-  {
-    href: '/geofencing',
-    icon: Map,
-    label: 'Geocercas',
-  },
 ];
 
 export function AppSidebar() {
