@@ -211,14 +211,17 @@ export default function EditDronePage() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Asignar Piloto (Opcional)</FormLabel>
-                       <Select onValueChange={field.onChange} defaultValue={field.value}>
+                       <Select 
+                          onValueChange={(value) => field.onChange(value === 'none' ? '' : value)} 
+                          defaultValue={field.value || 'none'}
+                        >
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Selecciona un piloto" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                           <SelectItem value="">Sin Asignar</SelectItem>
+                           <SelectItem value="none">Sin Asignar</SelectItem>
                           {pilots.map(pilot => (
                             <SelectItem key={pilot.id} value={pilot.id}>{pilot.name}</SelectItem>
                           ))}
