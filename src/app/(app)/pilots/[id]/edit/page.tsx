@@ -47,6 +47,11 @@ export default function EditPilotPage() {
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+        name: '',
+        licenseNumber: '',
+        certifications: '',
+    }
   });
 
   useEffect(() => {
