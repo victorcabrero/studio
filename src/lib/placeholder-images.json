@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "drone-1-main",
+      "description": "A white drone flying over a green field.",
+      "imageUrl": "https://picsum.photos/seed/drone1/1200/800",
+      "imageHint": "drone field"
+    },
+    {
+      "id": "drone-2-main",
+      "description": "A close-up shot of a black drone's rotors.",
+      "imageUrl": "https://picsum.photos/seed/drone2/1200/800",
+      "imageHint": "drone rotor"
+    },
+    {
+      "id": "drone-3-main",
+      "description": "A drone hovering over a body of water at sunset.",
+      "imageUrl": "https://picsum.photos/seed/drone3/1200/800",
+      "imageHint": "drone sunset"
+    },
+    {
+      "id": "drone-4-main",
+      "description": "A small, portable drone sitting on a wooden table.",
+      "imageUrl": "https://picsum.photos/seed/drone4/1200/800",
+      "imageHint": "drone table"
+    },
+    {
+      "id": "drone-5-main",
+      "description": "An FPV drone captured mid-flight doing a maneuver.",
+      "imageUrl": "https://picsum.photos/seed/drone5/1200/800",
+      "imageHint": "fpv drone"
+    },
+     {
+      "id": "drone-6-main",
+      "description": "An agricultural drone spraying a field.",
+      "imageUrl": "https://picsum.photos/seed/drone6/1200/800",
+      "imageHint": "agricultural drone"
+    }
+  ]
 }

@@ -1,0 +1,111 @@
+import Link from 'next/link';
+import { Header } from '@/components/layout/header';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { drones, pilots } from '@/lib/data';
+import { Drone, DroneStatus } from '@/lib/types';
+import { CheckCircle2, Wrench, Plane, Ban, PlusCircle } from 'lucide-react';
+import { format } from 'date-fns';
+
+const statusIcons: Record<DroneStatus, React.ReactNode> = {
+  Operational: <CheckCircle2 className="text-green-500" />,
+  'Under Maintenance': <Wrench className="text-amber-500" />,
+  'In Flight': <Plane className="text-blue-500 animate-pulse" />,
+  Inactive: <Ban className="text-slate-500" />,
+};
+
+const statusColors: Record<DroneStatus, string> = {
+  Operational: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+  'Under Maintenance': 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
+  'In Flight': 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
+  Inactive: 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200',
+};
+
+
+const getDronePilot = (drone: Drone) => {
+  if (!drone.pilotId) return 'N/A';
+  return pilots.find((p) => p.id === drone.pilotId)?.name || 'Unknown';
+};
+
+export default function DronesPage() {
+  return (
+    <div className="flex min-h-screen w-full flex-col">
+      <Header title="Drones" />
+      <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
+        <Card>
+          <CardHeader className="flex flex-row items-center">
+            <div className="grid gap-2">
+              <CardTitle>Drone Fleet</CardTitle>
+              <CardDescription>
+                Manage and monitor all drones in your fleet.
+              </CardDescription>
+            </div>
+            <Button asChild size="sm" className="ml-auto gap-1">
+              <Link href="#">
+                <PlusCircle className="h-4 w-4" />
+                Add Drone
+              </Link>
+            </Button>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Model</TableHead>
+                  <TableHead>Serial Number</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Location</TableHead>
+                  <TableHead>Current Pilot</TableHead>
+                  <TableHead>Last Maintenance</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {drones.map((drone) => (
+                  <TableRow key={drone.id}>
+                    <TableCell>
+                      <Link
+                        href={`/drones/${drone.id}`}
+                        className="font-medium text-primary hover:underline"
+                      >
+                        {drone.model}
+                      </Link>
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">{drone.serialNumber}</TableCell>
+                    <TableCell>
+                      <Badge
+                        className={`flex items-center justify-center gap-2 max-w-fit ${statusColors[drone.status]}`}
+                      >
+                        {statusIcons[drone.status]}
+                        {drone.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>{drone.location}</TableCell>
+                    <TableCell>{getDronePilot(drone)}</TableCell>
+                    <TableCell>
+                      {format(new Date(drone.lastMaintenanceDate), 'MMM d, yyyy')}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </main>
+    </div>
+  );
+}

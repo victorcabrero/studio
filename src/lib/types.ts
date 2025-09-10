@@ -1,0 +1,39 @@
+export type DroneStatus = 'Operational' | 'Under Maintenance' | 'In Flight' | 'Inactive';
+
+export type Drone = {
+  id: string;
+  model: string;
+  serialNumber: string;
+  manufactureDate: string;
+  lastMaintenanceDate: string;
+  status: DroneStatus;
+  location: string;
+  pilotId?: string;
+  imageId: string;
+};
+
+export type Pilot = {
+  id: string;
+  name: string;
+  licenseNumber: string;
+};
+
+export type FlightLog = {
+  id: string;
+  droneId: string;
+  pilotId: string;
+  flightDate: string;
+  duration: number; // in minutes
+  distance: number; // in kilometers
+  location: string;
+  weather: string;
+};
+
+export type MaintenanceTask = {
+  id: string;
+  droneId: string;
+  task: string;
+  scheduledDate: string;
+  completedDate?: string;
+  status: 'Scheduled' | 'In Progress' | 'Completed' | 'Overdue';
+};
