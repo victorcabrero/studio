@@ -1,3 +1,10 @@
+/**
+ * @file Este archivo actúa como una base de datos simulada para el desarrollo.
+ * Contiene datos de ejemplo para drones, pilotos, registros de vuelo, etc.
+ * En una aplicación de producción, estos datos se obtendrían de una base de datos real
+ * como Firebase Firestore, PostgreSQL, etc.
+ */
+
 import { Pilot, Drone, FlightLog, MaintenanceTask, PermissionEvent, Permission, PermissionLog } from './types';
 
 export const pilots: Pilot[] = [
