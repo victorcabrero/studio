@@ -57,7 +57,8 @@ export default function EditMaintenancePage() {
   const { toast } = useToast();
   const taskId = params.id as string;
 
-  const task = maintenanceTasks.find(t => t.id === taskId);
+  const taskIndex = maintenanceTasks.findIndex(t => t.id === taskId);
+  const task = maintenanceTasks[taskIndex];
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -78,7 +79,15 @@ export default function EditMaintenancePage() {
   }
 
   function onSubmit(values: FormValues) {
-    console.log(values);
+    if (taskIndex === -1) return;
+
+    maintenanceTasks[taskIndex] = {
+        ...maintenanceTasks[taskIndex],
+        ...values,
+        scheduledDate: format(values.scheduledDate, 'yyyy-MM-dd'),
+        completedDate: values.completedDate ? format(values.completedDate, 'yyyy-MM-dd') : undefined,
+    }
+
     toast({
       title: 'Tarea Actualizada',
       description: 'La tarea de mantenimiento ha sido actualizada exitosamente.',

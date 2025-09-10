@@ -35,7 +35,7 @@ import { CalendarIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { drones } from '@/lib/data';
+import { drones, maintenanceTasks } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
 import { MaintenanceTask } from '@/lib/types';
@@ -63,7 +63,14 @@ export default function NewMaintenancePage() {
   });
 
   function onSubmit(values: FormValues) {
-    console.log(values);
+    const newTask: MaintenanceTask = {
+      id: `mt-${maintenanceTasks.length + 1}-${Date.now()}`,
+      ...values,
+      scheduledDate: format(values.scheduledDate, 'yyyy-MM-dd'),
+      completedDate: values.completedDate ? format(values.completedDate, 'yyyy-MM-dd') : undefined,
+    };
+    maintenanceTasks.push(newTask);
+
     toast({
       title: 'Tarea Programada',
       description: 'La nueva tarea de mantenimiento ha sido añadida exitosamente.',

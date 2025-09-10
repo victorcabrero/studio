@@ -58,7 +58,8 @@ export default function EditFlightPage() {
   const { toast } = useToast();
   const flightId = params.id as string;
   
-  const flightLog = flightLogs.find(f => f.id === flightId);
+  const flightIndex = flightLogs.findIndex(f => f.id === flightId);
+  const flightLog = flightLogs[flightIndex];
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -78,7 +79,14 @@ export default function EditFlightPage() {
   }
 
   function onSubmit(values: FormValues) {
-    console.log(values);
+    if (flightIndex === -1) return;
+
+    flightLogs[flightIndex] = {
+      ...flightLogs[flightIndex],
+      ...values,
+      flightDate: values.flightDate.toISOString(),
+    };
+    
     toast({
       title: 'Vuelo Actualizado',
       description: 'El registro de vuelo ha sido actualizado exitosamente.',

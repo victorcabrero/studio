@@ -36,7 +36,7 @@ import { CalendarIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { pilots, drones } from '@/lib/data';
+import { pilots, drones, flightLogs } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -65,7 +65,13 @@ export default function NewFlightPage() {
   });
 
   function onSubmit(values: FormValues) {
-    console.log(values);
+    const newFlightLog = {
+      id: `fl-${flightLogs.length + 1}-${Date.now()}`,
+      ...values,
+      flightDate: values.flightDate.toISOString(),
+    };
+    flightLogs.push(newFlightLog);
+
     toast({
       title: 'Vuelo Registrado',
       description: 'El nuevo registro de vuelo ha sido añadido exitosamente.',
