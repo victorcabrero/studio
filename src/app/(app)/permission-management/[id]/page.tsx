@@ -1,6 +1,7 @@
 'use client'
 
 import { useParams, notFound, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Header } from '@/components/layout/header';
 import {
   Card,
@@ -9,18 +10,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { permissionEvents, permissions, permissionLogs, pilots } from '@/lib/data';
+import { Badge } from '@/components/ui/badge';
+import { permissionEvents, permissions, permissionLogs } from '@/lib/data';
 import { Permission, PermissionStatus, PermissionLog } from '@/lib/types';
 import {
   Calendar,
@@ -32,6 +24,8 @@ import {
   CheckCircle2,
   XCircle,
   Hourglass,
+  Edit,
+  MoreHorizontal,
 } from 'lucide-react';
 import { format, formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -42,10 +36,12 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogDescription,
-  DialogFooter
+  DialogFooter,
+  DialogClose
 } from "@/components/ui/dialog";
 import { Textarea } from '@/components/ui/textarea';
 import { useState } from 'react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 
 const statusInfo: Record<PermissionStatus, { icon: React.ReactNode; color: string, variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
@@ -83,7 +79,6 @@ export default function PermissionEventDetailPage() {
     permissionLogs.unshift(newLog);
     setLogNotes('');
     setSelectedPermission(null);
-    // Close dialog by controlling its open state if needed, or by using a button with DialogClose
   }
 
   return (
@@ -91,8 +86,14 @@ export default function PermissionEventDetailPage() {
       <Header title={event.name} />
       <main className="flex-1 space-y-4 p-4 md:space-y-8 md:p-8">
         <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center">
                 <CardTitle>Detalles del Evento</CardTitle>
+                <Button asChild variant="outline" size="sm" className="ml-auto gap-1">
+                    <Link href={`/permission-management/${eventId}/edit`}>
+                        <Edit className="h-4 w-4" />
+                        Editar Evento
+                    </Link>
+                </Button>
             </CardHeader>
              <CardContent className="grid gap-4 md:grid-cols-3">
                 <div className="flex items-start gap-3">
@@ -127,9 +128,11 @@ export default function PermissionEventDetailPage() {
                     Listado de todas las autorizaciones necesarias para este evento.
                 </CardDescription>
             </div>
-            <Button size="sm" className="ml-auto gap-1">
-                <PlusCircle className="h-4 w-4" />
-                Añadir Permiso
+            <Button asChild size="sm" className="ml-auto gap-1">
+                <Link href={`/permission-management/${eventId}/permissions/new`}>
+                    <PlusCircle className="h-4 w-4" />
+                    Añadir Permiso
+                </Link>
             </Button>
           </CardHeader>
           <CardContent>
@@ -137,10 +140,27 @@ export default function PermissionEventDetailPage() {
               {eventPermissions.map((permission) => {
                 const logs = permissionLogs.filter(l => l.permissionId === permission.id);
                 return (
-                 <div key={permission.id} className="py-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                 <div key={permission.id} className="py-6 grid grid-cols-1 md:grid-cols-3 gap-6">
                     {/* Permission Details */}
                     <div className="md:col-span-1 space-y-4">
-                        <h4 className="font-semibold">{permission.name}</h4>
+                        <div className="flex justify-between items-start">
+                             <h4 className="font-semibold text-base flex-1 pr-2">{permission.name}</h4>
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button aria-haspopup="true" size="icon" variant="ghost" className="h-7 w-7">
+                                    <MoreHorizontal className="h-4 w-4" />
+                                    <span className="sr-only">Alternar menú</span>
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                  <DropdownMenuItem asChild>
+                                    <Link href={`/permission-management/${eventId}/permissions/${permission.id}/edit`}>Editar Permiso</Link>
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem>Eliminar Permiso</DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                        </div>
+                       
                         <p className="text-sm text-muted-foreground">Solicitado a: <span className="font-medium text-foreground">{permission.authority}</span></p>
                          <Badge variant={statusInfo[permission.status].variant} className="gap-2">
                             {statusInfo[permission.status].icon}
@@ -176,18 +196,22 @@ export default function PermissionEventDetailPage() {
                                         onChange={(e) => setLogNotes(e.target.value)}
                                     />
                                     <DialogFooter>
-                                         <Button variant="outline" onClick={() => setSelectedPermission(null)}>Cancelar</Button>
-                                         <Button onClick={handleAddLog}>Guardar Nota</Button>
+                                         <DialogClose asChild>
+                                            <Button type="button" variant="outline">Cancelar</Button>
+                                         </DialogClose>
+                                         <DialogClose asChild>
+                                            <Button onClick={handleAddLog}>Guardar Nota</Button>
+                                         </DialogClose>
                                     </DialogFooter>
                                 </DialogContent>
                             </Dialog>
                         </div>
-                        <div className="space-y-4 max-h-48 overflow-y-auto pr-2">
+                        <div className="space-y-4 max-h-48 overflow-y-auto pr-2 border-l pl-4">
                          {logs.length > 0 ? logs.map(log => (
                             <div key={log.id} className="flex items-start gap-3 text-sm">
-                                <MessageSquare className="h-4 w-4 mt-1 text-muted-foreground" />
+                                <MessageSquare className="h-4 w-4 mt-1 text-muted-foreground flex-shrink-0" />
                                 <div className="flex-1">
-                                    <p className="text-muted-foreground">{log.notes}</p>
+                                    <p className="text-foreground">{log.notes}</p>
                                     <p className="text-xs text-muted-foreground/70 mt-1">
                                         {log.author} - {formatDistanceToNow(new Date(log.timestamp), { addSuffix: true, locale: es })}
                                     </p>

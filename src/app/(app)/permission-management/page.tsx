@@ -21,9 +21,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { permissionEvents, permissions } from '@/lib/data';
 import { PermissionEvent } from '@/lib/types';
-import { PlusCircle, Calendar, MapPin, CheckCircle, AlertTriangle, Clock, Hourglass } from 'lucide-react';
+import { PlusCircle, Calendar, MapPin, CheckCircle, AlertTriangle, Clock, Hourglass, MoreHorizontal } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 const statusBadgeVariant: Record<PermissionEvent['status'], 'default' | 'secondary' | 'destructive' | 'outline'> = {
     'Planificación': 'secondary',
@@ -69,6 +70,7 @@ export default function PermissionManagementPage() {
                   <TableHead>Ubicación</TableHead>
                   <TableHead>Estado</TableHead>
                   <TableHead>Permisos</TableHead>
+                  <TableHead><span className="sr-only">Acciones</span></TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -113,6 +115,22 @@ export default function PermissionManagementPage() {
                                 <span>de {stats.total}</span>
                             </div>
                         </div>
+                      </TableCell>
+                       <TableCell>
+                         <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button aria-haspopup="true" size="icon" variant="ghost">
+                                <MoreHorizontal className="h-4 w-4" />
+                                <span className="sr-only">Alternar menú</span>
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem asChild>
+                                <Link href={`/permission-management/${event.id}/edit`}>Editar Evento</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>Eliminar Evento</DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
                       </TableCell>
                     </TableRow>
                   );
