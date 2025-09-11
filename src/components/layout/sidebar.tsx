@@ -78,7 +78,7 @@ export function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <Shield className="size-8 text-primary" />
-          <span className="text-lg font-semibold">EMA 112</span>
+          <span className="text-lg font-semibold">GREA RPAS</span>
         </div>
       </SidebarHeader>
       <SidebarMenu className="flex-1">
