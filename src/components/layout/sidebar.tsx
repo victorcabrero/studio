@@ -23,6 +23,7 @@ import {
   Users,
   ShieldCheck,
   BarChart2,
+  Shield,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -76,8 +77,8 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <Icons.drone className="size-8 text-primary" />
-          <span className="text-lg font-semibold">DroneFleet</span>
+          <Shield className="size-8 text-primary" />
+          <span className="text-lg font-semibold">EMA 112</span>
         </div>
       </SidebarHeader>
       <SidebarMenu className="flex-1">
