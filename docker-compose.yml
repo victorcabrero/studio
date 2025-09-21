@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # Servicio de la aplicación Next.js
   app:
     build:
       context: .
@@ -9,18 +8,22 @@ services:
     container_name: drone_fleet_app
     ports:
       - "9002:9002"
+      - "9229:9229" # Puerto para depuración
     environment:
-      # Variables de entorno para la aplicación
       - DATABASE_URL=postgresql://user:password@db:5432/dronedb
       - NEXT_PUBLIC_API_URL=http://localhost:9002/api
-      # Descomenta y añade tu clave de Gemini si la necesitas
-      # - GEMINI_API_KEY=TU_CLAVE_API_AQUI
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    command: sh -c "./entrypoint.sh"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - app-network
 
-  # Servicio de la base de datos PostgreSQL
   db:
     image: postgres:15-alpine
     container_name: drone_fleet_db
@@ -29,11 +32,14 @@ services:
       - POSTGRES_PASSWORD=password
       - POSTGRES_DB=dronedb
     volumes:
-      # Este volumen persistirá los datos de la base de datos
       - postgres_data:/var/lib/postgresql/data
     ports:
-      # Opcional: expón el puerto de la BD a tu máquina local si necesitas acceder directamente
       - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d dronedb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - app-network
 
@@ -42,5 +48,4 @@ networks:
     driver: bridge
 
 volumes:
-  # Volumen para persistir los datos de PostgreSQL
   postgres_data:

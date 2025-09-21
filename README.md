@@ -54,6 +54,43 @@ Esto iniciará el servidor que gestiona los flujos de IA.
 
 ---
 
+## Cómo ejecutar el proyecto con Docker
+
+Si prefieres ejecutar la aplicación en un entorno contenedorizado con Docker, sigue estos pasos. Esto gestionará tanto la aplicación como la base de datos PostgreSQL automáticamente.
+
+### Prerrequisitos
+
+*   Asegúrate de tener [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y en ejecución en tu sistema.
+
+### 1. Configurar la clave API (Opcional)
+
+Si quieres usar las funciones de IA, asegúrate de que tu archivo `.env` contenga tu `GEMINI_API_KEY`, como se describe en la sección de ejecución local.
+
+### 2. Levantar los servicios
+
+Navega al directorio raíz del proyecto en tu terminal y ejecuta el siguiente comando:
+
+```bash
+docker-compose up --build
+```
+
+**¿Qué hace este comando?**
+*   `docker-compose up`: Lee el archivo `docker-compose.yml`, crea y levanta los contenedores para la aplicación (`app`) y la base de datos (`db`).
+*   `--build`: Le dice a Docker que reconstruya la imagen de la aplicación si ha habido algún cambio en el código (por ejemplo, en el `Dockerfile`). Es una buena práctica incluirlo, especialmente después de realizar cambios.
+
+La primera vez que ejecutes este comando, Docker descargará la imagen de PostgreSQL y construirá la imagen de tu aplicación, lo que puede tardar unos minutos. Las siguientes veces será mucho más rápido.
+
+Una vez que todo esté en marcha, la aplicación estará disponible en [http://localhost:9002](http://localhost:9002) y la base de datos PostgreSQL estará accesible en el puerto `5432`.
+
+### Para detener los servicios
+
+Para detener los contenedores, simplemente presiona `Ctrl + C` en la terminal donde se están ejecutando. Para eliminarlos completamente, puedes ejecutar:
+```bash
+docker-compose down
+```
+
+---
+
 ## Cómo desplegar la aplicación en un servidor web
 
 Para que tu aplicación sea accesible públicamente en internet, necesitas desplegarla. La forma recomendada para este proyecto es usar **Firebase App Hosting**.
