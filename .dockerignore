@@ -1,0 +1,22 @@
+# Ignorar dependencias de Node
+node_modules
+
+# Ignorar logs de npm
+npm-debug.log*
+
+# Ignorar carpeta de construcción de Next.js
+.next
+
+# Ignorar carpeta de Docker
+.docker
+
+# Ignorar archivos de configuración local
+.env
+.env.local
+
+# Ignorar metadatos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Ignorar configuración de VSCode
+.vscode

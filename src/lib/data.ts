@@ -8,7 +8,7 @@
 import { Pilot, Drone, FlightLog, MaintenanceTask, PermissionEvent, Permission, PermissionLog } from './types';
 
 export const pilots: Pilot[] = [
-  { id: 'pilot-1', name: 'Amelia Earhart', licenseNumber: 'PL-AE-98765', certifications: ['Licencia FAA Parte 107', 'Certificación de Inspección de Torres'] },
+  { id: 'pilot-1', name: 'Víctor Cabrero', licenseNumber: 'PL-AE-98765', certifications: ['Licencia FAA Parte 107', 'Certificación de Inspección de Torres'] },
   { id: 'pilot-2', name: 'Charles Lindbergh', licenseNumber: 'PL-CL-54321', certifications: ['Licencia FAA Parte 107', 'Certificación de Topografía'] },
   { id: 'pilot-3', name: 'Bessie Coleman', licenseNumber: 'PL-BC-13579', certifications: ['Licencia FAA Parte 107', 'Certificación de Cinematografía Aérea'] },
 ];
