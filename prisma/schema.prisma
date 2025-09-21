@@ -10,6 +10,136 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Aquí es donde definiremos los modelos de nuestra base de datos.
-// Por ejemplo: Drone, Pilot, FlightLog, etc.
-// Lo haremos en el siguiente paso.
+model Drone {
+  id                  String            @id @default(cuid())
+  model               String
+  serialNumber        String            @unique
+  manufactureDate     DateTime
+  lastMaintenanceDate DateTime
+  status              DroneStatus
+  location            String
+  imageId             String
+
+  pilot               Pilot?            @relation(fields: [pilotId], references: [id])
+  pilotId             String?
+  flightLogs          FlightLog[]
+  maintenanceTasks    MaintenanceTask[]
+
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+}
+
+model Pilot {
+  id              String      @id @default(cuid())
+  name            String
+  licenseNumber   String      @unique
+  certifications  String[]
+
+  drones          Drone[]
+  flightLogs      FlightLog[]
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model FlightLog {
+  id        String   @id @default(cuid())
+  flightDate DateTime
+  duration  Int // in minutes
+  distance  Float // in kilometers
+  location  String
+  weather   String
+
+  drone     Drone    @relation(fields: [droneId], references: [id])
+  droneId   String
+  pilot     Pilot    @relation(fields: [pilotId], references: [id])
+  pilotId   String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MaintenanceTask {
+  id            String               @id @default(cuid())
+  task          String
+  scheduledDate DateTime
+  completedDate DateTime?
+  status        MaintenanceStatus
+
+  drone         Drone                @relation(fields: [droneId], references: [id])
+  droneId       String
+
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+}
+
+model PermissionEvent {
+  id          String             @id @default(cuid())
+  name        String
+  description String
+  date        DateTime
+  location    String
+  status      PermissionEventStatus
+
+  permissions Permission[]
+
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+}
+
+model Permission {
+  id             String           @id @default(cuid())
+  name           String
+  authority      String
+  status         PermissionStatus
+  requestDate    DateTime
+  resolutionDate DateTime?
+
+  event          PermissionEvent  @relation(fields: [eventId], references: [id])
+  eventId        String
+  logs           PermissionLog[]
+
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model PermissionLog {
+  id        String   @id @default(cuid())
+  timestamp DateTime @default(now())
+  notes     String
+  author    String
+
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  permissionId String
+
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+enum DroneStatus {
+  Operacional
+  En_Mantenimiento
+  En_Vuelo
+  Inactivo
+}
+
+enum MaintenanceStatus {
+  Programado
+  En_Progreso
+  Completado
+  Atrasado
+}
+
+enum PermissionStatus {
+  Pendiente
+  En_Revision
+  Aprobado
+  Rechazado
+}
+
+enum PermissionEventStatus {
+  Planificacion
+  En_Progreso
+  Completado
+  Cancelado
+}
