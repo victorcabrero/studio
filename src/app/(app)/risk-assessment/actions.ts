@@ -1,6 +1,3 @@
-'use server';
-
-import { assessFlightRisk, AssessFlightRiskOutput } from '@/ai/flows/ai-risk-assessment';
 import { z } from 'zod';
 
 const formSchema = z.object({
@@ -10,11 +7,18 @@ const formSchema = z.object({
   flightPurpose: z.string().min(1, 'El propósito del vuelo es requerido.'),
 });
 
+export type AssessFlightRiskOutput = {
+  recommendation: 'Proceder' | 'No Proceder';
+  riskAssessment: string;
+};
+
 type State = {
   success: boolean;
   data: AssessFlightRiskOutput | null;
   error: string | null;
 };
+
+const highRiskKeywords = ['tormenta', 'lluvia', 'viento fuerte', 'noche', 'urbana densa'];
 
 export async function getRiskAssessment(
   values: z.infer<typeof formSchema>
@@ -25,13 +29,24 @@ export async function getRiskAssessment(
     const errorMessage = validatedFields.error.issues.map((issue) => issue.message).join(', ');
     return { success: false, data: null, error: errorMessage };
   }
-  
-  try {
-    const result = await assessFlightRisk(validatedFields.data);
-    return { success: true, data: result, error: null };
-  } catch (e) {
-    console.error('La evaluación de riesgos de IA falló:', e);
-    // This provides a more user-friendly error message.
-    return { success: false, data: null, error: 'El modelo de IA no pudo generar una respuesta. Por favor, inténtalo de nuevo más tarde.' };
-  }
+
+  const text = `${values.weatherConditions} ${values.flightPurpose}`.toLowerCase();
+  const detectedRisk = highRiskKeywords.filter((keyword) => text.includes(keyword));
+
+  const recommendation: AssessFlightRiskOutput['recommendation'] =
+    detectedRisk.length > 0 ? 'No Proceder' : 'Proceder';
+
+  const riskAssessment =
+    recommendation === 'Proceder'
+      ? 'No se detectaron señales críticas en la descripción. Aun así, valida NOTAM, espacio aéreo y checklist previo al vuelo.'
+      : `Se detectaron factores de riesgo (${detectedRisk.join(', ')}). Se recomienda posponer el vuelo y revisar mitigaciones antes de operar.`;
+
+  return {
+    success: true,
+    data: {
+      recommendation,
+      riskAssessment,
+    },
+    error: null,
+  };
 }
