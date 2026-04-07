@@ -1,7 +1,9 @@
-import type {NextConfig} from 'next';
+import type { NextConfig } from 'next';
+
+const isGithubPages = process.env.GITHUB_PAGES === 'true';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const nextConfig: NextConfig = {
-  /* config options here */
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -9,6 +11,7 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
+    unoptimized: isGithubPages,
     remotePatterns: [
       {
         protocol: 'https',
@@ -30,6 +33,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  ...(isGithubPages
+    ? {
+        output: 'export',
+        basePath,
+        assetPrefix: `${basePath}/`,
+        trailingSlash: true,
+      }
+    : {}),
 };
 
 export default nextConfig;

@@ -31,8 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { getRiskAssessment } from './actions';
-import type { AssessFlightRiskOutput } from '@/ai/flows/ai-risk-assessment';
+import { getRiskAssessment, type AssessFlightRiskOutput } from './actions';
 import { drones } from '@/lib/data';
 import { Loader2, CheckCircle, XCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';

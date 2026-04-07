@@ -98,3 +98,21 @@ Una vez que el comando termine, te proporcionará una URL pública donde tu apli
 ### Otras Opciones
 
 Aunque Firebase App Hosting es lo recomendado, también puedes desplegar tu aplicación en otras plataformas populares que soportan Next.js, como [Vercel](https://vercel.com/) (los creadores de Next.js) o [Netlify](https://www.netlify.com/). El proceso es similar y suele estar muy bien documentado en sus sitios web.
+
+## Despliegue en GitHub Pages (github.io)
+
+Este repositorio ya incluye un workflow en `.github/workflows/deploy-github-pages.yml` para publicar automáticamente en GitHub Pages cuando hagas push a `main`.
+
+### Pasos de configuración (una sola vez)
+
+1. En GitHub, abre **Settings → Pages** y selecciona **GitHub Actions** como source.
+2. (Opcional pero recomendado) Crea el secreto `GEMINI_API_KEY` en **Settings → Secrets and variables → Actions** para que la parte de IA pueda compilarse correctamente.
+3. Haz push a `main`.
+
+### URL final
+
+Tu sitio quedará publicado en:
+
+`https://<tu-usuario>.github.io/<nombre-del-repo>/`
+
+> Nota: la configuración de build para GitHub Pages activa automáticamente `output: 'export'`, `basePath`, `assetPrefix` y `trailingSlash` mediante variables de entorno del workflow.
